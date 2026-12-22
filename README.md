@@ -45,6 +45,10 @@ The enumeration uses 25 choices of the first larger size (25 through 49) and 48 
 
 CSV files include headers. Integer comparisons are exact. For floating-point fields, `--check` uses relative tolerance 1e-11 and absolute tolerance 1e-13 to allow for platform differences.
 
+## Code license
+
+The [MIT License](LICENSE-CODE) applies only to [verify_nested_collisions.py](verify_nested_collisions.py). The paper, its LaTeX source, the PDF, the CSV tables in `results/`, and other non-code materials are outside the scope of this license.
+
 ## Build and cite the paper
 
 Run `tectonic nested-collisions.tex` in a fresh checkout with Tectonic installed. The first build may download TeX resources. No separate bibliography or figure files are required.

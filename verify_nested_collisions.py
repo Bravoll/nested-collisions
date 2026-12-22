@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# See LICENSE-CODE for the full license text.
 """Reproduce the small certificates in nested-collisions.tex. Python 3.10+.
 
 The finite certificates and the sign table use exact arithmetic. Bisection,
