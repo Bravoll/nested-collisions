@@ -1,5 +1,7 @@
 # Collisions in Nested Random Partitions of a Finite Set
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25532483.svg)](https://doi.org/10.5281/zenodo.25532483)
+
 Shaojun Lu and Lei Zhu · Preprint v1.0 · 22 December 2026
 
 [Paper (PDF)](nested-collisions.pdf) · [LaTeX source](nested-collisions.tex) · [Paper DOI](https://doi.org/10.5281/zenodo.25532483) · [Verification script](verify_nested_collisions.py)

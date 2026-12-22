@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite the Zenodo preprint below. For computations, also report the Git commit used."
+type: software
+title: "Verification code for Collisions in Nested Random Partitions of a Finite Set"
+repository-code: "https://github.com/Bravoll/nested-collisions"
+authors:
+  - family-names: Lu
+    given-names: Shaojun
+    orcid: "https://orcid.org/0009-0002-0301-3598"
+  - family-names: Zhu
+    given-names: Lei
+    orcid: "https://orcid.org/0009-0002-0208-8635"
+preferred-citation:
+  type: article
+  title: "Collisions in Nested Random Partitions of a Finite Set"
+  authors:
+    - family-names: Lu
+      given-names: Shaojun
+      orcid: "https://orcid.org/0009-0002-0301-3598"
+    - family-names: Zhu
+      given-names: Lei
+      orcid: "https://orcid.org/0009-0002-0208-8635"
+  journal: "Zenodo (preprint)"
+  year: 2026
+  month: 12
+  date-published: "2026-12-22"
+  version: "1.0"
+  doi: "10.5281/zenodo.25532483"
+  url: "https://zenodo.org/records/25532483"
