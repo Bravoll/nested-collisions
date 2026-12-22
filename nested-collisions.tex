@@ -1,7 +1,10 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=28mm,top=26mm,bottom=27mm,headheight=14pt]{geometry}
 \usepackage{amsthm,amsmath,amssymb}
-\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue,pdfauthor={},pdftitle={Collisions in Nested Random Partitions of a Finite Set}]{hyperref}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue,pdfauthor={Shaojun Lu and Lei Zhu},pdftitle={Collisions in Nested Random Partitions of a Finite Set}]{hyperref}
+\newcommand{\orcidlink}[1]{\href{https://orcid.org/#1}{\footnotesize ORCID #1}}
+\newcommand{\paperdoi}{10.5281/zenodo.25532483}
+\newcommand{\contactemail}{shaojunlu@student.unimelb.edu.au}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -15,12 +18,17 @@
 \allowdisplaybreaks[1]
 \raggedbottom
 \pagestyle{myheadings}
-\markright{\small\textsc{Collisions in nested random partitions}\hfill\textit{Working paper}\qquad}
+\markright{\small\textsc{Collisions in nested random partitions}\hfill\textit{Preprint v1.0}\qquad}
 \begin{document}
 \begin{center}
-{\small\scshape Discrete mathematics \quad / \quad Working paper}\\[14pt]
+{\small\scshape Discrete mathematics \quad / \quad Preprint v1.0}\\[14pt]
 {\LARGE\bfseries Collisions in Nested Random Partitions\\[5pt]of a Finite Set}\\[12pt]
-{\small 21 December 2026}
+\begin{tabular}{@{}c@{\qquad\qquad}c@{}}
+  Shaojun Lu$^{*}$ & Lei Zhu \\[2pt]
+  \orcidlink{0009-0002-0301-3598} & \orcidlink{0009-0002-0208-8635}
+\end{tabular}\\[6pt]
+{\small $^{*}$Corresponding author \quad \href{mailto:\contactemail}{\contactemail}}\\[7pt]
+{\small 21 December 2026 \quad $\cdot$ \quad DOI \href{https://doi.org/\paperdoi}{\paperdoi}}
 \end{center}
 \begin{abstract}
 A partition of $n$ labels grows by one binary split at each step. A budget is
@@ -129,9 +137,11 @@ proves the assertion about one common law.
 For restriction, select $n$ labels uniformly without replacement from
 $N$, independently of the history. Restrict all partitions and delete
 empty blocks and repeated states. Each effective step is a binary split.
-The $k$th effective partition refines the restriction of the original
-$k$th partition, since at most $k-1$ effective splits have occurred by
-then. A uniform $r$-subset of the selected labels is marginally uniform
+The first $k-1$ splits of the original history induce at most $k-1$
+effective splits. Hence the restricted history reaches $k$ blocks
+no earlier than the original history does. Its $k$th effective partition
+therefore refines the restriction of the original $k$th partition.
+A uniform $r$-subset of the selected labels is marginally uniform
 among the $N$ labels. Its probability of surviving at each $k\le n$
 can therefore only decrease in expectation. Apply the first assertion
 to an optimal law on $N$ labels.
@@ -479,9 +489,10 @@ in these neighborhoods.
 
 Take $n=\lceil r/z_*\rceil+H$ for a sufficiently large fixed integer
 $H$. If the larger first part has size at least $nx_*$, its contribution
-at $k=2$ is greater than two. Otherwise the part left untouched at $k=3$
-has size at least $n(1-x_*)$, and its contribution at $k=3$ is greater
-than two. For both comparisons, use monotonicity in the part size and
+at $k=2$ is greater than two. Otherwise both parts at $k=2$ have size
+greater than $n(1-x_*)$. Whichever part is split next, the other
+contributes more than two at $k=3$.
+For both comparisons, use monotonicity in the part size and
 apply \eqref{eq:riemann} at the rounded threshold. In fact,
 $r(z_*-z)\ge z_*^2 H/2$ for all sufficiently large $r$, and both
 $z$-derivatives are strictly negative and bounded away from zero near
@@ -489,7 +500,9 @@ the two roots. The fixed $H$ can thus absorb the uniform error and
 $\ln 2$. The sum of the two stage scores exceeds two on every history,
 so one of their expectations exceeds one under every law.
 
-Conversely take $n=\lfloor r/z_*\rfloor-H$. Choose the first part
+Conversely, take $n=\lfloor r/z_*\rfloor-H$. Since $H$ is fixed and
+$1/z_*>1$, we have $n\ge r$ for all sufficiently large $r$.
+Choose the first part
 nearest to $nx_*$ and repeatedly halve a largest part as evenly as
 possible. The largest fractions at stages two and three are respectively
 $x_*$ and $1-x_*$ up to $O(1/n)$. Now $r(z-z_*)\ge z_*^2 H/2$.
