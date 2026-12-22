@@ -1,0 +1,538 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm,top=26mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsthm,amsmath,amssymb}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue,pdfauthor={},pdftitle={Collisions in Nested Random Partitions of a Finite Set}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\textsc{Collisions in nested random partitions}\hfill\textit{Working paper}\qquad}
+\begin{document}
+\begin{center}
+{\small\scshape Discrete mathematics \quad / \quad Working paper}\\[14pt]
+{\LARGE\bfseries Collisions in Nested Random Partitions\\[5pt]of a Finite Set}\\[12pt]
+{\small 21 December 2026}
+\end{center}
+\begin{abstract}
+A partition of $n$ labels grows by one binary split at each step. A budget is
+chosen after the law of the entire process has been fixed and before the
+outcome is seen. We minimize the largest expected fraction of unseparated
+weight in a nonnegative $r$-uniform hypergraph, normalized by the collision
+probability under independent uniform coloring. For fixed $r\ge 2$, the
+minimax value approaches the classical continuous power-sum constant from
+below with gap of order $n^{-2/3}$. We give explicit bounds on the scaled
+gap for pairs. The pair value first exceeds one at $n=50$, where its exact
+value is $876/875$. As $r$ grows, the last size with value one
+is linear in $r$ up to a bounded remainder. The proof combines a shifted grid on the logarithmic
+partition with a positive weighted inequality for a window of successive
+splits. The latter applies without change to random histories.
+\end{abstract}
+
+\section{The problem and its continuous antecedent}
+Give each $r$-subset $e$ of $[n]=\{1,\ldots,n\}$ weight $D_e\ge 0$, with
+$\sum_eD_e=1$ and $2\le r\le n$. A history $h\in\cH_n$ starts with one
+block and repeatedly splits one block into two nonempty blocks until all
+are singletons. Write $\cP_k(h)$ for its partition with $k$ blocks and put
+\[
+ R_k(D,h)=\sum_e D_e\,\ind\{e\subseteq B\text{ for some }B\in\cP_k(h)\}.
+\]
+If a single budget $k$ were specified in advance, independent uniform
+$k$-coloring would give expected residual $k^{1-r}$.
+Splitting further to compensate for empty colors only improves this bound.
+We require one law for all budgets. Set $p=r-1$ and define
+\begin{equation}\label{eq:game}
+ C_{n,r}=\sup_D\ \min_{\mu\in\Delta(\cH_n)}
+            \ \max_{1\le k\le n} k^p\,\E_{h\sim\mu} R_k(D,h).
+\end{equation}
+The law may depend on $D$. The budget can depend on the law, but the
+realized splits are hidden when it is chosen. The minimum exists by
+compactness. The normalization makes the value at $k=1$ equal to one.
+
+For an interval partition with lengths $x_i$, the probability that $r$
+independent uniform points share a cell is $\sum_i x_i^r$.
+The corresponding continuous problem has a classical solution.
+De Bruijn and Erd\H{o}s \cite[Sec.~2]{debruijn} introduced the logarithmic
+subdivision. Ramshaw \cite[Theorem~5 and p.~540, example (4)]{ramshaw}
+treated $k^{r-1}\sum_i x_i^r$ in the deterministic asymptotic problem.
+The continuous constant is
+\begin{equation}\label{eq:constant}
+ L=\ln 2,\qquad d=1-2^{-p},\qquad
+ c_r=\int_1^2\frac{dt}{(Lt)^r}=\frac{d}{p L^r}.
+\end{equation}
+The same expression occurs in multiresolution quantization
+\cite[Corollary~11]{li}. Our question concerns the finite correction
+when the points are distinct labels and the objective takes an expectation
+at each budget. The difference between sampling with and without
+replacement is essential here.
+
+\begin{theorem}\label{thm:main}
+For each fixed integer $r\ge2$, $C_{n,r}$ is nondecreasing in $n\ge r$,
+and
+\[
+ 1\le C_{n,r}<c_r,\qquad
+ c_r-C_{n,r}=\Theta_r(n^{-2/3}).
+\]
+The complete hypergraph with uniform weights is extremal. A single law
+independent of $D$ attains the minimax value.
+For $a_n=n^{2/3}(c_2-C_{n,2})$ one has
+\begin{equation}\label{eq:bracket}
+ 3\left(\frac{7}{1152L^2}\right)^{1/3}
+ \le \liminf_{n\to\infty} a_n
+ \le \limsup_{n\to\infty} a_n
+ \le 3\left(\frac{1}{256L^5}\right)^{1/3}.
+\end{equation}
+\end{theorem}
+\begin{theorem}\label{thm:threshold}
+For pairs, $C_{n,2}=1$ exactly for $2\le n\le49$, and
+$C_{50,2}=876/875$. For the uniform complete graph on $50$ vertices,
+moving the maximum inside the expectation gives $176/175$.
+\end{theorem}
+The two endpoints in \eqref{eq:bracket} are about $0.6990$ and $0.8703$.
+The bounds do not settle whether $a_n$ converges. The scale $k\asymp
+n^{1/3}$ arises because the continuous approximation incurs an error
+of order $k^{-2}$, while the correction for distinct labels has order
+$k/n$ on this scale. We first make the reduction to a problem on integers.
+
+\section{Symmetry and restriction}
+Use $\fall{b}{r}=b(b-1)\cdots(b-r+1)$, zero for integers $0\le b<r$.
+A size history records the multiset of block sizes, with one part replaced by
+two positive parts at each step. Every such history can be labeled. For
+the sizes $b_1,\ldots,b_k$ at step $k$ put
+\[
+ \rho_k=\frac{\sum_i\fall{b_i}{r}}{\fall{n}{r}},\qquad
+ P_k=\sum_i(b_i/n)^r .
+\]
+\begin{proposition}\label{prop:sym}
+If $\nu$ ranges over laws on size histories, then
+\[
+ C_{n,r}=\min_\nu\max_{1\le k\le n} k^p \E_\nu\rho_k .
+\]
+Moreover $C_{n,r}\le C_{N,r}$ whenever $r\le n\le N$.
+\end{proposition}
+\begin{proof}
+On the uniform complete hypergraph $R_k=\rho_k$ for every labeling.
+Conversely, after drawing a size history, choose any consistent labeling
+and apply one independent uniform permutation to all its stages.
+Each fixed $r$-set survives at stage $k$ with conditional probability
+$\rho_k$. Linearity gives the reverse inequality for every $D$ and
+proves the assertion about one common law.
+
+For restriction, select $n$ labels uniformly without replacement from
+$N$, independently of the history. Restrict all partitions and delete
+empty blocks and repeated states. Each effective step is a binary split.
+The $k$th effective partition refines the restriction of the original
+$k$th partition, since at most $k-1$ effective splits have occurred by
+then. A uniform $r$-subset of the selected labels is marginally uniform
+among the $N$ labels. Its probability of surviving at each $k\le n$
+can therefore only decrease in expectation. Apply the first assertion
+to an optimal law on $N$ labels.
+\end{proof}
+
+\section{An upper bound from a shifted grid}
+Put $\ell_j=L^{-1}\ln(1+1/j)$. Starting at length $\ell_1=1$, split
+$\ell_j$ into $\ell_{2j}$ and $\ell_{2j+1}$ in increasing order of $j$.
+These two lengths add to $\ell_j$. The $k$th raw partition has lengths
+$\ell_j$ for $k\le j<2k$. Write $Q_s(k)=\sum_{j=k}^{2k-1}\ell_j^s$.
+
+\begin{lemma}\label{lem:grid}
+For every fixed $r\ge2$ there is a constant $A_r>0$ such that
+\[
+ A_r k^{-2}\le c_r-k^p Q_r(k)=O_r(k^{-2}).
+\]
+There is a law on size histories for which, simultaneously for $1\le k\le n$,
+\begin{align}
+ k^p\E\rho_k &\le k^p Q_r(k)<c_r,\label{eq:strict}\\
+ \frac{\fall{n}{r}}{n^r}\,k^p\E\rho_k
+     &\le c_r-\frac{A_r}{k^2}-\frac{k}{2n}.\label{eq:rate}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $U_j$ uniform on $[j,j+1]$ set $Y_j=1/(LU_j)$. Since $\E Y_j=\ell_j$,
+integration gives
+\[
+ c_r-k^p Q_r(k)=
+ k^p\sum_{j=k}^{2k-1}\left(\E Y_j^r-(\E Y_j)^r\right).
+\]
+For each term, the second derivative of $y^r$ on
+$[(2kL)^{-1},(kL)^{-1}]$ is bounded above and below by positive multiples
+of $k^{2-r}$ depending only on $r$. Taylor's theorem thus compares the
+term to $k^{2-r}\Var(Y_j)$. Taking an independent copy and using the
+derivative bounds of $1/(Lu)$ yields
+\[
+ \frac{1}{12(2k)^4 L^2}\le\Var(Y_j)\le \frac{1}{12 k^4 L^2}.
+\]
+Summation gives the claimed two-sided order for every $k$.
+
+Place $n$ equally spaced points on the circle of circumference one with
+a common uniform random rotation. Use half-open intervals, and suppress
+all ineffective splits as in Proposition~\ref{prop:sym}. At raw stage $2n$
+even the longest cell has length less than $1/n$, so this procedure
+terminates. In a cell of length $\ell_j$, the raw count $N_j$ has mean
+$\lambda_j=n\ell_j$ and takes only the two adjacent integer values around it.
+Thus $\Var(N_j)\le1/4$. The linear interpolation of $b\mapsto\fall{b}{r}$
+on nonnegative integers is convex, since its second forward differences
+are $r(r-1)\fall{b}{r-2}$ with $\fall{b}{0}=1$. Among integer laws of a
+given mean, the adjacent-integer law minimizes that moment. Comparison
+with $\operatorname{Bin}(n,\ell_j)$ gives
+$\E\fall{N_j}{r}\le\fall{n}{r}\ell_j^r$.
+Effective stage $k$ is at least as fine as raw stage $k$.
+Summing proves \eqref{eq:strict}.
+
+For $k\le n$ we have $\lambda_j\ge n/(2kL)>1/2$.
+Suppress the index $j$ temporarily. Since $N\le\lambda+1$,
+\[
+ \E\fall{N}{r}\le \lambda^{r-2}\E\fall{N}{2}
+ \le \lambda^{r-2}(\lambda^2-\lambda+1/4)
+ \le \lambda^r-\tfrac12\lambda^{r-1}.
+\]
+The first inequality follows by bounding the factors after the first
+two when $N\ge r$, and is immediate otherwise. Summation and
+$Q_{r-1}(k)\ge k^{2-r}$ give \eqref{eq:rate}.
+\end{proof}
+
+The minimum over $k>0$ of $A_r/k^2+k/(2n)$ is a positive multiple
+of $n^{-2/3}$. Since $n^r/\fall{n}{r}=1+O_r(1/n)$, the grid proves
+$c_r-C_{n,r}\ge \delta_r n^{-2/3}$ for some $\delta_r>0$ and all
+sufficiently large $n$. Equation~\eqref{eq:strict} gives strict inequality
+at every finite $n$.
+
+\section{A common lower bound over a window of splits}
+Consider a continuous window from $m$ to $2m$ blocks of positive real
+mass with total mass one. The initial masses are free. Denote their
+power sum at stage $k$ by $P_k$. This includes the normalized integer
+masses of Section~2. We use Ramshaw's exchange argument
+\cite[Lemma~2]{ramshaw} and give explicit weights so that a single
+inequality works for all histories, including mixtures of them.
+
+\begin{lemma}\label{lem:window}
+Write $M=2m-1$ and set, for $m\le j\le M$,
+\[
+ t_j=(j^{-p}-(j+1)^{-p})^{1/r},\qquad
+ T=\sum_{j=m}^M t_j,\qquad u_j=t_j^{-p}.
+\]
+Define $\alpha_m=(u_m-2^{-p}u_M)/d$ and
+$\alpha_k=(u_k-u_{k-1})/d$ for $m<k\le M$.
+These weights are positive. Every window satisfies
+\begin{equation}\label{eq:certificate}
+ \sum_{k=m}^{M}\alpha_k P_k\ge T^{-p},\qquad
+ \sum_{k=m}^{M}\alpha_k k^{-p}=T/d,\qquad
+ \sum_{k=m}^{M}\alpha_k=u_M .
+\end{equation}
+Consequently
+$\max_{m\le k\le M} k^p \E P_k\ge d/T^r$ under any law on windows.
+Equality is possible for a deterministic continuous window.
+\end{lemma}
+\begin{proof}
+We first modify a given window without increasing any of its power sums.
+If an initial block of mass $a$ remains untouched, some other initial
+block must be split at least twice within its lineage. Denote its first
+split by $x\to b,y$ with $y$ itself split later.
+
+If $a\le y$, replace the initial pair $(x,a)$ by $(b+a,y)$ and split
+$b+a$ into $b,a$ at the time of the old first split of $x$. Until
+then both new entries lie between the two old entries and the sum is
+unchanged, which decreases or preserves their power sum by convexity.
+Thereafter the mass multisets agree. Both new initial blocks are split.
+
+If $a>y$, choose the last split $h\to u,v$ in the subtree rooted at $y$,
+including its root. Replace it by $a\to u,a-u$, leaving $h$ intact.
+Neither $u$ nor $v$ had any later splits. From that time the old pair
+$(a,v)$ is replaced by $(h,a-u)$, whose entries lie in $[v,a]$ and have
+the same sum. The initial block $x$ still undergoes its first split.
+
+Each change reduces the number of untouched initial blocks. The modified
+initial partition need not extend any prescribed past. We are deriving a
+lower bound for the isolated window. With no untouched block, each of the
+$m$ initial blocks splits exactly once. Replacing each split by equal
+halves can only reduce later power sums. Index the initial masses $x_j$
+by the stage $j$ just before their split. The modified sum at $k$ is
+\[
+ P'_k=2^{-p}\sum_{j=m}^{k-1} x_j^r+\sum_{j=k}^M x_j^r\le P_k .
+\]
+
+Since $t_j^r=p\int_0^1(j+s)^{-r}\,ds$, the $t_j$ decrease strictly
+and $t_m/t_M<2$ by $M+s<2(m+s)$. This proves positivity.
+Telescoping gives $\sum_k\alpha_k=u_M$ and
+$2^{-p}u_M+d\sum_{k=m}^{j}\alpha_k=u_j$.
+Thus H\"older's inequality gives
+\[
+ \sum_k\alpha_k P_k\ge\sum_k\alpha_k P'_k
+      =\sum_j u_j x_j^r
+      \ge \frac{(\sum_j x_j)^r}{(\sum_j u_j^{-1/p})^p}=T^{-p}.
+\]
+At $x_j=t_j/T$, the last inequality is an equality. Telescoping the
+$r$th powers yields $P'_k=d k^{-p}/T^r$ for every $m\le k\le 2m$.
+Substitution gives the middle identity in \eqref{eq:certificate}.
+Taking expectations of the first inequality and using the second proves
+the assertion about the maximum. The index that witnesses the bound can
+depend on the law, and need not depend on the realized history.
+\end{proof}
+
+\subsection*{Returning to distinct labels}
+For the $U_j$ of Lemma~\ref{lem:grid},
+\[
+ t_j=p^{1/r}(\E U_j^{-r})^{1/r},\qquad
+ T=p^{1/r}\{L+O_r(m^{-2})\}.
+\]
+Indeed, $Z=j/U_j$ takes values in $[1/2,1]$ with variance $O(j^{-2})$.
+Taylor's theorem on this interval gives $\E Z^r-(\E Z)^r=O_r(j^{-2})$.
+Taking the $r$th root there and dividing by $j$ shows that
+$(\E U_j^{-r})^{1/r}-\E U_j^{-1}=O_r(j^{-3})$. Sum over the window.
+
+For every integer $b\ge0$ one has $b\le\fall{b}{r}^{1/r}+r-1$,
+by bounding all $r$ factors from below by $b-r+1$ when $b\ge r$.
+Minkowski's inequality on the product of history probability and counting
+measure on the $k$ blocks gives
+\begin{align*}
+ (k^p \E P_k)^{1/r}
+ &\le \left(\frac{\fall{n}{r}}{n^r} k^p\E\rho_k\right)^{1/r}
+          + (r-1)\frac{k}{n}\\
+ &\le (k^p\E\rho_k)^{1/r}+(r-1)\frac{k}{n}.
+\end{align*}
+Choose $m=\lfloor n^{1/3}\rfloor$ and take $n$ large enough that $2m\le n$.
+Lemma~\ref{lem:window} supplies a common budget $k<2m$ with
+\[
+ (k^p\E\rho_k)^{1/r}\ge
+ \frac{d^{1/r}}{T}-\frac{2(r-1)m}{n}
+ \ge c_r^{1/r}-O_r(m^{-2}+m/n).
+\]
+This proves the other half of the order estimate in Theorem~\ref{thm:main}.
+
+\section{Explicit bounds for pairs}
+Here $r=2$ and $P_k=(1-1/n)\rho_k+1/n$ exactly. In the notation of
+Lemma~\ref{lem:window}, $u_M=\sqrt{(2m-1)2m}$ and
+$T=\sum_{j=m}^{2m-1}1/\sqrt{j(j+1)}$.
+For any $2m\le n$, substitution in \eqref{eq:certificate} gives
+\begin{equation}\label{eq:lowerpair}
+ C_{n,2}\ge
+ \frac{1/(2T^2)-u_M/(2nT)}{1-1/n}.
+\end{equation}
+Indeed, if $k\E\rho_k\le C$ at every stage, the first inequality in
+\eqref{eq:certificate} implies $1/T\le 2T(1-1/n)C+u_M/n$.
+Taylor expansion gives
+\[
+ \frac{1}{\sqrt{j(j+1)}}-\ln(1+1/j)=\frac{1}{24j^3}+O(j^{-4}),
+ \qquad T=L+\frac{1}{64m^2}+O(m^{-3}).
+\]
+Taking $m=\lfloor t n^{1/3}\rfloor$ for fixed $t>0$ in
+\eqref{eq:lowerpair} gives
+\[
+ \limsup_{n\to\infty} a_n\le \frac{1}{64L^3 t^2}+\frac{t}{L}.
+\]
+
+For the opposite bound keep the full variance estimate $1/4$ from the
+grid construction, sum over the $k$ cells and obtain
+\begin{equation}\label{eq:upperpair}
+ C_{n,2}\le \max_{1\le k\le n} B_n(k),\qquad
+ B_n(k)=\frac{k Q_2(k)-k/n+k^2/(4n^2)}{1-1/n}.
+\end{equation}
+Expanding $1/(j+s)=j^{-1}-s j^{-2}+O(j^{-3})$ uniformly on $0\le s\le1$
+gives $\Var(1/U_j)=1/(12j^4)+O(j^{-5})$. Consequently
+\[
+ c_2-kQ_2(k)=\frac{k}{L^2}\sum_{j=k}^{2k-1}\Var(1/U_j)
+   =\frac{A}{k^2}+O(k^{-3}),\qquad A=\frac{7}{288L^2}.
+\]
+Every maximizing $k$ in \eqref{eq:upperpair} satisfies
+$k=\Theta(n^{1/3})$. To see this, compare with
+$k=\lfloor n^{1/3}\rfloor$, where $c_2-B_n(k)=O(n^{-2/3})$.
+Lemma~\ref{lem:grid} and $k^2/(4n^2)\le k/(4n)$ give the uniform bound
+\[
+ (1-1/n)(c_2-B_n(k))\ge A_2/k^2+3k/(4n)-c_2/n.
+\]
+At any maximizer $t=k/n^{1/3}$ therefore stays in a compact subinterval
+of $(0,\infty)$. The expansion there is uniform and yields
+\[
+ \liminf_{n\to\infty} a_n\ge\inf_{t>0}(A/t^2+t).
+\]
+Using $\min_{t>0}(a/t^2+bt)=3(ab^2/4)^{1/3}$ in the two bounds gives
+\eqref{eq:bracket} and completes the proof of Theorem~\ref{thm:main}.
+
+\section{The first obstruction for pairs}
+\begin{proof}[Proof of Theorem~\ref{thm:threshold}]
+Let $F_k=k\sum_i b_i(b_i-1)$, so that $k\rho_k=F_k/[n(n-1)]$.
+Start by splitting into $b,n-b$ and thereafter split a largest part
+into two parts as equal as possible. The required initial segments are
+\[
+\begin{array}{cc|rrrrrrrr}
+ n& b & F_2 & F_3 & F_4 & F_5 & F_6 & F_7 & F_8 & F_9\\ \hline
+ 49&28&2352&2352&2256&2330&2208&2156&2064&2106\\
+ 50&28&2436&2478&2336&2430&2328&2296&2144&2196\\
+ 50&29&2464&2436&2368&2400&2292&2254&2176&2160
+\end{array}
+\]
+For each row, the current largest part is at most $2s+1$ where $s$
+is the smallest. This holds initially. If a new minimum appears after
+halving the largest part $h$, it is $\lfloor h/2\rfloor$ and
+$h\le 2\lfloor h/2\rfloor+1$. Otherwise the maximum cannot increase.
+For each current part $z$, $(z-s)(z-2s-1)\le0$, so
+$z(z-1)\le 3sz-s(2s+1)$. Summation and completion of the square give
+\[
+ F_k\le ks(3n-k-2ks)\le (3n-k)^2/8\le n(n-1)
+ \quad (10\le k\le n,\ n=49,50).
+\]
+Thus the first row and restriction prove the claim through $49$.
+For $50$ mix the second and third rows with probabilities $2/5$ and $3/5$.
+The two expected numerators at $k=2,3$ both equal $12264/5$.
+At all other budgets they are at most $2450$.
+
+For a matching lower bound let $b\in\{25,\ldots,49\}$ be the larger
+part after an arbitrary first split of $50$. Splitting a part $h$ reduces
+the sum of squares by at most $2\lfloor h^2/4\rfloor$, attained by halving.
+This reduction is nondecreasing in $h$, so
+\begin{align*}
+ F_2&=2\{b^2+(50-b)^2-50\},\\
+ F_3&\ge 3\{(b^2+\ind_{\{b\ {\rm odd}\}})/2+(50-b)^2-50\}.
+\end{align*}
+It follows that
+\[
+ 3F_2+2F_3\ge 21b^2-1200b+29400+3\ind_{\{b\ {\rm odd}\}}\ge 12264.
+\]
+The quadratic has its vertex between $28$ and $29$. Checking these two
+integers and their nearest outside neighbors gives the stated minimum.
+After expectation, the larger of the two expected numerators is at least
+$12264/5$. Division by $2450$ gives $876/875$. Monotonicity now excludes
+every $n>50$ from equality with one.
+
+Finally, if the budget may be chosen after seeing the history, then
+$b\le28$ forces $F_3\ge2478$ and $b\ge29$ forces $F_2\ge2464$.
+The last row attains the latter bound for its maximum. On the complete
+graph the value in this order of play is $2464/2450=176/175$.
+\end{proof}
+
+The threshold has a simple origin. For general $n$, let $b$ again be
+the larger part after the first split. Completing the square in the
+same two-stage bound gives
+\[
+ 3F_2+2F_3-5n(n-1)\ge
+ \frac{n(n-49)}7+21\left(b-\frac{4n}7\right)^2+
+ 3\ind_{\{b\ {\rm odd}\}}.
+\]
+Equality in the minimax bound at $49$ forces a first split into $28,21$
+and a second split of $28$ into $14,14$ almost surely. At $50$, both
+expected numerators must be equal and the lower bound must be attained
+on every history in the support. This forces the mixing probabilities
+$2/5,3/5$ for the two first splits and requires halving the larger part
+at the second step. These statements concern the complete graph.
+The initial proportions $4/7,3/7$ and the subsequent halving of $4/7$
+also occur in Brethouwer et al.\ \cite[p.~6]{finite}. Their finite
+interval problem controls extremal lengths. Our threshold comes from
+the correction for pairs of distinct labels.
+
+\section{The threshold at large orders}
+Let $N_r=\max\{n\ge r:C_{n,r}=1\}$. This is well defined since $C_{r,r}=1$
+and $c_r>1$ by strict Jensen in \eqref{eq:constant}. The preceding results
+fix $r$ while $n$ grows. The next result lets both grow together.
+For $0<z<x<1$ define
+\[
+ f_k(z,x)=\ln k+\int_0^1\ln\frac{x-zt}{1-zt}\,dt .
+\]
+\begin{theorem}\label{thm:large}
+There is a unique pair $(z_*,x_*)$ with
+$0<z_*<\min(x_*,1-x_*)$ such that
+\[
+ f_2(z_*,x_*)=f_3(z_*,1-x_*)=0 .
+\]
+As $r\to\infty$, $N_r=r/z_*+O(1)$, with $1/z_*\simeq 3.81818$.
+\end{theorem}
+\begin{proof}
+Each $f_k$ increases strictly in $x$ and decreases strictly in $z$,
+by differentiation under the integral. For $.26\le z\le .27$, the root
+$x_2(z)$ of $f_2(z,x)=0$ is in $(.56,.58)$ and increases continuously.
+The function $f_3(z,1-x_2(z))$ decreases from positive to negative.
+The signs used here and below are recorded in the following table.
+\[
+\begin{array}{c|rrrrrrr}
+ k &2&2&2&3&2&3&5\\
+ 100z&26&27&26&26&27&27&26\\
+ 100x&56&58&57&43&57&43&29\\ \hline
+ \operatorname{sign} f_k&-&+&+&+&-&-&-
+\end{array}
+\]
+They are integer comparisons. At $z=P/100$, $x=X/100$ the sign is that of
+\[
+ k^P X^X(100-P)^{100-P}-(X-P)^{X-P}100^{100},
+\]
+as follows by integration. Existence follows by continuity. Two solutions
+with increasing $z$ would require both $x$ and $1-x$ to increase, proving
+global uniqueness.
+
+Set $z=r/n$. For a part of size $b$ and $x=b/n$ the logarithm of its
+normalized contribution at a fixed $k$ is
+\begin{equation}\label{eq:riemann}
+ \ln\left(k^{r-1}\frac{\fall{b}{r}}{\fall{n}{r}}\right)
+ =r f_k(z,x)+O(1).
+\end{equation}
+The bound is uniform on compact subsets of $0<z<x<1$. Indeed the sum
+of the $r$ log ratios uses the left endpoints $t=j/r$,
+$0\le j<r$, with a uniformly bounded integrand derivative there.
+Rounding $nx$ to a neighboring integer also changes the log by $O(1)$
+in these neighborhoods.
+
+Take $n=\lceil r/z_*\rceil+H$ for a sufficiently large fixed integer
+$H$. If the larger first part has size at least $nx_*$, its contribution
+at $k=2$ is greater than two. Otherwise the part left untouched at $k=3$
+has size at least $n(1-x_*)$, and its contribution at $k=3$ is greater
+than two. For both comparisons, use monotonicity in the part size and
+apply \eqref{eq:riemann} at the rounded threshold. In fact,
+$r(z_*-z)\ge z_*^2 H/2$ for all sufficiently large $r$, and both
+$z$-derivatives are strictly negative and bounded away from zero near
+the two roots. The fixed $H$ can thus absorb the uniform error and
+$\ln 2$. The sum of the two stage scores exceeds two on every history,
+so one of their expectations exceeds one under every law.
+
+Conversely take $n=\lfloor r/z_*\rfloor-H$. Choose the first part
+nearest to $nx_*$ and repeatedly halve a largest part as evenly as
+possible. The largest fractions at stages two and three are respectively
+$x_*$ and $1-x_*$ up to $O(1/n)$. Now $r(z-z_*)\ge z_*^2 H/2$.
+By the same derivative argument, increasing $H$ if necessary makes
+each block contribution at those stages less than $1/3$.
+At stages four and five every fraction is at most $x_*/2+O(1/n)$.
+Since $f_5(z_*,x_*/2)< f_5(.26,.29)<0$, comparison with the rounded
+largest size in \eqref{eq:riemann} makes both scores tend to zero.
+At stage six the largest fraction is at most
+$\max\{(1-x_*)/2,x_*/4\}+O(1/n)<z$.
+No part then or subsequently contains $r$ elements. The value is one
+at this $n$, and monotonicity proves the claim.
+\end{proof}
+
+\section{Scope and further questions}
+The results concern a fixed law on refinements and a budget chosen
+without observing their realization. A rule that stops on observed
+sample values poses an additional statistical question. Even in the
+present game, the matching order leaves a finite-size problem open.
+Does $n^{2/3}(c_2-C_{n,2})$ have a limit? A sharp answer would require
+controlling several overlapping windows or finding a construction that
+meets their simultaneous constraints. Theorem~\ref{thm:large} leaves open
+the exact threshold for general $r\ge3$, including the effect of rounding
+the first two splits.
+
+\begin{thebibliography}{9}
+\bibitem{debruijn}
+N.~G. de Bruijn and P.~Erd\H{o}s.
+\href{https://www.renyi.hu/~p_erdos/1949-13.pdf}{Sequences of points on a circle}.
+\emph{Proc. Kon. Ned. Akad. Wetensch.} \textbf{52} (1949), 14--17.
+\bibitem{finite}
+J.-T. Brethouwer, A. Buijsrogge, R. Fokkink and V. Jandhyala.
+\href{https://arxiv.org/abs/2610.05067v3}{Finite stick-breaking sequences}.
+Preprint, arXiv:2610.05067v3 (2026).
+\bibitem{li}
+C.~T. Li.
+\href{https://doi.org/10.1109/TIT.2021.3107217}{Asymptotically scale-invariant multi-resolution quantization}.
+\emph{IEEE Transactions on Information Theory}
+\textbf{67} (2021), 7616--7626.
+\bibitem{ramshaw}
+L.~Ramshaw.
+\href{https://doi.org/10.1016/1385-7258(78)90070-7}{On the gap structure of sequences of points on a circle}.
+\emph{Indagationes Mathematicae (Proceedings)}
+\textbf{81} (1978), 527--541.
+\end{thebibliography}
+\end{document}
